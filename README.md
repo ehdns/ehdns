@@ -6,13 +6,11 @@
 - GitHub Pages URL: https://ehdns.github.io/ehdns/
 
 페이지별 스타일
+각 페이지마다 다른 색이 적용되도록 했습니다.
 
-각 페이지의 `<body>`에 서로 다른 class를 붙이고,
-CSS 선택자와 Cascade 원리를 이용해 페이지마다 다른 색이 적용되도록 했습니다.
+프론트페이지
 
-프론트페이지 (index.html)
-
-- 의도한 분위기: 탐험의 출발점. 어느 장소에도 치우치지 않는 깔끔하고 중립적인 느낌.
+- 의도한 분위기: 탐험의 출발점.
   지도가 주인공이어야 해서 배경과 글자는 최소한으로 두었습니다.
 - 적용한 class: `.page-home`
 - 적용한 CSS
@@ -30,8 +28,7 @@ body.page-home h1 { color: #2b6cb0; }
 
 콘서트홀 (concerthall.html)
 
-- 의도한 분위기: "음악", "으스스한 건물", "첫 가톨릭대의 추억".
-  낡은 목관악기와 따뜻한 조명이 떠오르는 크림 + 딥 브라운 톤으로 잡았습니다.
+- 의도한 분위기: 낡은 목관악기와 따뜻한 조명이 떠오르는 크림 + 딥 브라운 톤으로 잡았습니다.
 - 적용한 class: `.page-concert`
 - 적용한 CSS
 
@@ -44,12 +41,11 @@ body.page-concert h2 {
 }
 body.page-concert p, body.page-concert li { color: #5C4033; } 
 body.page-concert .bottom-nav a { background-color: #D2691E; }
-```
+
 
 김수환관 (K-hall.html)
 
-- 의도한 분위기: "캠퍼스의 심장", "밥·공부·헬스를 다 해결하는 곳".
-  하루 종일 머무는 공간이라 편안하게 볼 수 있는 톤으로 잡았습니다.
+- 의도한 분위기: 하루 종일 머무는 공간이라 편안하게 볼 수 있는 톤으로 잡았습니다.
 - 적용한 class: `.page-khall`
 - 적용한 CSS
 
@@ -62,12 +58,11 @@ body.page-khall h2 {
 }
 body.page-khall p, body.page-khall li { color: #2F4F4F; }
 body.page-khall .bottom-nav a { background-color: #2A9D8F; }
-```
+
 
 스머프 동산 (smurfs.html)
 
-- 의도한 분위기: "맑은 날씨", "초록 언덕", "야외 피크닉".
-  사진 속 풍경을 그대로 옮겨 배경은 하늘색, 강조 박스는 잔디색으로 대비를 주었습니다.
+- 의도한 분위기: 사진 속 풍경을 그대로 옮겨 배경은 하늘색, 강조 박스는 잔디색으로 대비를 주었습니다.
 - 적용한 class: `.page-smurfs`
 - 적용한 CSS
 
@@ -80,7 +75,7 @@ body.page-smurfs h2 {
 }
 body.page-smurfs p, body.page-smurfs li { color: #154360; }
 body.page-smurfs .bottom-nav a { background-color: #0288D1; }
-```
+
 
 모바일 스타일
 
@@ -133,8 +128,8 @@ html
 
 ### 실습 1
 
-- 내가 수정한 부분: 3주차 페이지의 장소 소개를 4주차 장소 선택 화면으로 옮기고, Google 지도·장소 색상 전환을 연결했습니다. 게임에서는 적을 놓쳤을 때 목숨이 줄도록 하고 난이도를 3단계로 바꿨습니다.
-- 버튼 클릭 → 내용 변경 → 지도 변경의 흐름: `week4/app.js`가 `places` 배열로 장소 버튼을 만듭니다. 버튼을 누르면 `selectPlace()`가 실행되어 해당 `id`의 설명만 보이고, 지도 iframe의 주소·지도 링크·핀 이름·강조색을 함께 바꿉니다.
+- 내가 수정한 부분: 3주차 페이지의 장소 소개를 4주차 장소 선택 화면으로 옮김
+게임- 적을 놓쳤을 때 목숨이 줄도록 하고 난이도를 3단계로 변경
 - 휴대전화에서 확인한 결과: 미확인 — 휴대전화에서 장소 버튼, 사진, 지도와 가로 넘침을 직접 확인한 뒤 결과를 기록해야 합니다.
 
 ### 실습 2
