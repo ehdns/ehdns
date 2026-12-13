@@ -55,7 +55,7 @@ form.addEventListener("submit", async function (event) {
     document.querySelector("#timing").textContent =
       "알고리즘 " + response.headers.get("X-Compute-Ms") + " ms · 서버 처리 " +
       response.headers.get("X-Processing-Ms") + " ms · 왕복 " + roundTrip.toFixed(1) + " ms";
-    status.textContent = "완료 · 결과 크기 " + response.headers.get("X-Image-Size");
+    status.textContent = "완료 · 서버가 캠퍼스 사진을 바꿔 보냈습니다. 결과 크기 " + response.headers.get("X-Image-Size");
   } catch (error) {
     status.textContent = "처리하지 못했습니다. " + error.message + " 서버 실행 여부도 확인하세요.";
   } finally {
