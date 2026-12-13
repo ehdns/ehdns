@@ -9,6 +9,8 @@ import wave
 from flask import render_template, request, send_file
 from app import app
 
+app.config["TTS_ENABLED"] = True  # /tts는 tts_app에만 있으므로 이때만 링크를 보여줌
+
 voice = None
 voice_lock = Lock()
 MODEL = Path(os.environ.get("TTS_MODEL", str(Path(__file__).parent / "models" / "en_US-lessac-low.onnx")))

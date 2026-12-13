@@ -9,7 +9,7 @@
 <body><main>
 <header><p class="eyebrow">BROWSER → FLASK → OPENCV → BROWSER</p><h1>캠퍼스 사진 한 장, 서버에서 바꾸기</h1>
 <p>성심교정에서 찍은 사진(콘서트홀, 김수환관, 스머프 동산 등)을 보내 보세요. 브라우저는 사진과 옵션을 보내고, 서버의 Python이 픽셀을 계산합니다.</p>
-<p><a href="/hello?name=구름">URL로 인사 요청하기</a> · <a href="/tts">캠퍼스 음성 안내(로컬 TTS)</a></p></header>
+<p><a href="/hello?name=구름">URL로 인사 요청하기</a>{% if config.TTS_ENABLED %} · <a href="/tts">캠퍼스 음성 안내(로컬 TTS)</a>{% endif %}</p></header>
 <section>
 <form id="image-form" action="/api/process" method="post" enctype="multipart/form-data">
 <fieldset id="controls">
