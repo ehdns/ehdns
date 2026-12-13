@@ -204,8 +204,16 @@ html
   → http://127.0.0.1:5000/tts
 - 사용한 모델 이름·언어·출처: Piper `en_US-lessac-low` (영어) — [Piper](https://github.com/OHF-Voice/piper1-gpl), [모델 카드](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/lessac/low/MODEL_CARD)
 - 내가 정한 사용 상황과 추가한 요소: 외국인 친구에게 성심교정 핫스팟을 소개하는 **영어 음성 안내**. '콘서트홀 / 김수환관 / 스머프 동산' 장소 버튼 3개를 누르면 그 장소의 영어 안내 문장이 입력칸에 들어감 (`templates/tts.html`, `static/tts.js`)
-- 서로 다른 문장 두 개의 파형·길이 확인: (기록 추가)
-- 생성 시간·음성 길이·WAV 크기가 보이는 결과 화면 스크린샷: (추가)
+- 서로 다른 문장 두 개의 파형·길이 확인:
+
+| 문장 | 속도 | 서버 생성 시간 | 음성 길이 | WAV 크기 |
+|---|---|---|---|---|
+| `good luck` | 보통(1.0) | 19.1 ms | 0.77초 | 24.0 KiB |
+| (두 번째 문장 — 예: 콘서트홀 버튼) | | | | |
+
+- 생성 시간·음성 길이·WAV 크기가 보이는 결과 화면 스크린샷:
+
+  ![TTS 결과 화면 - good luck](week6/screenshots/tts-result.png)
 - 요청·응답 확인 기록: `POST /api/tts`, `Content-Type: application/json` — `{"text": "...", "length_scale": 1.0}` → `200 audio/wav` + `X-Processing-Ms`
 - 오류 안내 확인:
   - 빈칸: HTML `required`가 막아 요청을 보내지 않음 / 공백만: 서버가 `400` "1~300자의 영어 문장을 입력하세요."
