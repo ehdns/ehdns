@@ -119,7 +119,8 @@ form.addEventListener("submit", async function (event) {
   } catch (error) {
     result.hidden = true;
     decodedAudio = null;
-    status.textContent = "음성을 확인하지 못했습니다. " + error.message;
+    // fetch는 응답을 못 받을 때만 TypeError를 던짐 (서버 꺼짐·네트워크 끊김)
+    status.textContent = "음성을 확인하지 못했습니다. " + (error instanceof TypeError ? "서버에 연결하지 못했습니다. 터미널에서 Flask가 실행 중인지 확인하세요." : error.message);
   } finally {
     controls.disabled = false;
   }
