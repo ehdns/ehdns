@@ -235,3 +235,52 @@ html
 - 실행하여 확인한 내용:
   - Render 배포 오류 3번 해결: 언어가 Node로 잡힘 → Python 3, Root Directory 비어 있음 → `week6`, Start Command 기본값 → `gunicorn app:app ...`
   - (작성 — 로컬에서 세 처리 확인, 휴대폰 확인, TTS 파형 확인 등)
+
+## 7주차 · 로그인하는 한 줄 게시판
+
+코드는 `week7/` 폴더에 있습니다. (강의의 실습 2 완성 ZIP 기반, conda 환경 `wp6`)
+
+- **주제:** 성심교정 공강 핫스팟 — "공강 두 시간, 성심교정 어디서 보내나요?" 질문에 친구들이 한 줄 추천을 남기는 게시판
+- **Render 주소:** (배포 후 입력)
+
+### 수정한 파일
+- `week7/app.py`: `BOARD_TITLE`를 '성심교정 공강 핫스팟'으로, `BOARD_QUESTION`을 '공강 두 시간, 성심교정 어디서 보내나요?'로 변경
+- `week7/templates/comments.html`: 소개 문구, 예시 답변("스머프 동산 잔디밭에서 하늘 보며 낮잠 30분…"), 입력칸 안내, 버튼·제목 문구를 주제에 맞게 변경
+- `week7/static/style.css`: 파란 계열 색을 3주차 스머프 동산 페이지의 초록 계열(`#2e7d32`, `#e8f5e9`)로 변경, 예시 답변 상자 스타일 추가
+- 계정·권한·CSRF 검사와 DB 구조(`schema.sql`)는 그대로 유지
+
+### 로컬 실행 (Anaconda Prompt)
+```
+conda activate wp6
+cd week7
+python -m pip install -r requirements.txt
+python -c "import secrets; print(secrets.token_hex(32))"
+set "SECRET_KEY=<위에서 출력된 64자리 값>"
+python -m flask --app app init-db
+python -m flask --app app run --debug --port 5000
+```
+관리자 지정: `admin7`로 가입 → 서버 종료 → `set "WEEK7_ADMIN_USERNAME=admin7"` → `python -m flask --app app promote-admin` → 다시 실행
+
+### 두 계정 확인 결과
+| 확인할 것 | 결과 |
+|---|---|
+| 가입·로그인 후 새로고침 | 로그인 유지 |
+| 중복 아이디 / 틀린 비밀번호 | 가입 안내(400) / 로그인 실패(401) |
+| A가 쓴 글을 B 브라우저에서 보기 | 같은 목록에 보임 |
+| B 화면의 A 글 | 삭제 버튼 없음, 주소로 직접 삭제 요청 시 403 |
+| 글에 `<script>` 입력 | 글자로 표시되고 실행되지 않음 |
+| CSRF 값 없이 POST | 400으로 거부 |
+| 서버 재시작 후 | (직접 확인 후 작성) |
+
+### 관리 기능 시험 결과
+| 확인할 것 | 결과 |
+|---|---|
+| 일반 계정으로 `/admin` | 403 |
+| 연습 계정·글 무작위 생성 | 연습 계정 2개, 글 4개 생성 |
+| `[연습]` 검색 | 4개 검색됨 |
+| B로 A 글 신고 → 신고된 글만 보기 | (직접 확인 후 작성) |
+| 관리자 삭제 / B 차단·해제 | (직접 확인 후 작성) |
+| 연습 데이터 모두 삭제 | 연습 계정·글 0개, 직접 가입한 계정은 남음 |
+
+### 실행 화면
+(스크린샷 추가 — `SECRET_KEY`, 관리자 비밀번호, `instance/app.db`는 넣지 않음)
