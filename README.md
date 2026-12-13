@@ -209,11 +209,15 @@ html
 | 문장 | 속도 | 서버 생성 시간 | 음성 길이 | WAV 크기 |
 |---|---|---|---|---|
 | `good luck` | 보통(1.0) | 19.1 ms | 0.77초 | 24.0 KiB |
-| (두 번째 문장 — 예: 콘서트홀 버튼) | | | | |
+| 김수환관 버튼 (`This is Kim Sou-hwan Hall. ...`) | 보통(1.0) | 453.4 ms | 5.94초 | 185.5 KiB |
+
+  짧은 문장(0.77초)보다 긴 문장(5.94초)이 음성 길이와 WAV 크기가 모두 크고, 파형도 단어 덩어리가 여러 개로 나뉘어 길게 그려짐
 
 - 생성 시간·음성 길이·WAV 크기가 보이는 결과 화면 스크린샷:
 
   ![TTS 결과 화면 - good luck](week6/screenshots/tts-result.png)
+
+  ![TTS 결과 화면 - 김수환관](week6/screenshots/tts-khall.png)
 - 요청·응답 확인 기록: `POST /api/tts`, `Content-Type: application/json` — `{"text": "...", "length_scale": 1.0}` → `200 audio/wav` + `X-Processing-Ms`
 - 오류 안내 확인:
   - 빈칸: HTML `required`가 막아 요청을 보내지 않음 / 공백만: 서버가 `400` "1~300자의 영어 문장을 입력하세요."
