@@ -48,6 +48,8 @@ function drawWaveform(buffer) {
 document.querySelectorAll(".preset").forEach(function (button) {
   button.addEventListener("click", function () {
     document.querySelector("#text").value = button.dataset.text;
+    result.hidden = true; // 이전 문장의 파형이 새 문장 결과처럼 보이지 않게
+    audio.pause();
     document.querySelectorAll(".preset").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
     status.textContent = "'" + button.textContent + "' 안내 문장을 넣었습니다. 음성 만들기를 누르세요.";
   });
