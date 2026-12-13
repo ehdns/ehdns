@@ -25,8 +25,8 @@ app.config.update(
 )
 
 # 학생이 자신의 게시판 주제로 바꾸는 곳입니다.
-BOARD_TITLE = "성심교정 공강 핫스팟"
-BOARD_QUESTION = "공강 두 시간, 성심교정 어디서 보내나요?"
+BOARD_TITLE = "해외여행 국가 추천"
+BOARD_QUESTION = "겨울방학 여행지역 추천"
 USERNAME_RULE = re.compile(r"[A-Za-z0-9_]{3,20}\Z")
 
 
