@@ -164,7 +164,7 @@ html
 
 ### 실습 1 · 이미지 처리
 
-- Render 주소: (배포 후 입력 — `https://자신의서비스.onrender.com`)
+- Render 주소: (https://ehdns.onrender.com)
   - Render 설정: Root Directory `week6` / Build `pip install -r requirements.txt` / Start `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120` / `PYTHON_VERSION=3.12.12` / Health Check `/health`
 - 로컬 실행:
   ```
