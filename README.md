@@ -241,7 +241,7 @@ html
 코드는 `week7/` 폴더에 있습니다. (강의의 실습 2 완성 ZIP 기반, conda 환경 `wp6`)
 
 - **주제:** 해외여행 국가 추천 — "겨울방학 여행지역 추천" 질문에 지친 대학생들이 가기 좋은 나라를 한 줄로 추천하는 게시판
-- **Render 주소:** (배포 후 입력)
+- **Render 주소:** https://week7-c4u4.onrender.com/
 
 ### 수정한 파일
 - `week7/app.py`: `BOARD_TITLE`를 '해외여행 국가 추천'으로, `BOARD_QUESTION`을 '겨울방학 여행지역 추천'으로 변경
