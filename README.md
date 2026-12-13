@@ -176,11 +176,13 @@ html
 - 내가 수정한 내용:
   - 주제를 '캠퍼스 사진 실험실'로 바꾸고 성심교정 핫스팟(콘서트홀·김수환관·스머프 동산) 사진을 보내도록 안내 문구 수정
   - `/hello`의 기본 이름을 '새 친구'로 바꾸고 인사 아래에 캠퍼스 탐험 환영 문구 추가
-  - 이미지 화면에서 TTS 페이지(`/tts`)로 가는 링크 추가
+  - 결과 화면 제목을 '내가 찍은 캠퍼스 사진(원본) / 서버가 바꾼 캠퍼스 사진(결과)'으로, 완료 문구를 '서버가 캠퍼스 사진을 바꿔 보냈습니다'로 변경
+  - 이미지 화면에 TTS 페이지(`/tts`) 링크 추가. Render는 `app.py`만 실행해서 `/tts`가 없으므로(404), `tts_app`으로 실행했을 때만 링크가 보이도록 함
 - 브라우저가 보내는 값 / 서버가 돌려주는 값:
   - 보내는 값: `POST /api/process`, `multipart/form-data` — `image`(사진 파일), `operation`(grayscale/blur/edge), `kernel`(3~51 홀수)
   - 돌려주는 값: `200 image/png` 결과 이미지 + header `X-Compute-Ms`(알고리즘 시간), `X-Processing-Ms`(서버 처리 시간), `X-Image-Size`
   - 잘못된 옵션·홀수가 아닌 커널은 `400`, 5 MiB 초과는 `413` JSON 오류
+  - FormData 짝: `name="image"` → `request.files.get("image")`, `name="operation"`·`name="kernel"` → `request.form.get(...)`
 - 세 처리 방법의 결과: Grayscale은 명암만 남고, Gaussian Blur는 경계가 부드러워지고, Edge Detection은 검은 배경에 건물 윤곽선이 나타남 (스크린샷 추가)
 - 크기·커널을 바꿔 측정한 시간 표:
 
@@ -204,10 +206,20 @@ html
 - 내가 정한 사용 상황과 추가한 요소: 외국인 친구에게 성심교정 핫스팟을 소개하는 **영어 음성 안내**. '콘서트홀 / 김수환관 / 스머프 동산' 장소 버튼 3개를 누르면 그 장소의 영어 안내 문장이 입력칸에 들어감 (`templates/tts.html`, `static/tts.js`)
 - 서로 다른 문장 두 개의 파형·길이 확인: (기록 추가)
 - 생성 시간·음성 길이·WAV 크기가 보이는 결과 화면 스크린샷: (추가)
-- 요청·응답 확인 기록: `POST /api/tts`, `Content-Type: application/json` — `{"text": "...", "length_scale": 1.0}` → `200 audio/wav` + `X-Processing-Ms`. 빈 문장은 400, 모델이 없으면 503 안내 확인
+- 요청·응답 확인 기록: `POST /api/tts`, `Content-Type: application/json` — `{"text": "...", "length_scale": 1.0}` → `200 audio/wav` + `X-Processing-Ms`
+- 오류 안내 확인:
+  - 빈칸: HTML `required`가 막아 요청을 보내지 않음 / 공백만: 서버가 `400` "1~300자의 영어 문장을 입력하세요."
+  - 한국어 입력: `400` "기본 모델은 영어용입니다."
+  - 모델 없음: `503` "모델과 설정 파일이 없습니다…"
+  - 서버 종료: 응답이 없어 fetch가 실패 → "서버에 연결하지 못했습니다. 터미널에서 Flask가 실행 중인지 확인하세요." (원래 `Failed to fetch`만 나와서 문구 수정)
+  - 모든 경우 오류 뒤 버튼이 다시 눌리는 상태로 돌아옴
 
 ### AI 활용
 
-- 도움받은 작업과 대표 질문: 6주차 예제를 캠퍼스 핫스팟 주제로 바꾸고 TTS 장소 버튼 추가
-- 직접 수정한 부분: (작성)
-- 실행하여 확인한 내용: (작성)
+- 도움받은 작업과 대표 질문: Claude Code로 6주차 예제를 캠퍼스 핫스팟 주제로 바꾸고 TTS 장소 버튼 추가, Render 배포 오류 해결
+  - "프론트엔드에서 FormData를 만드는 곳과 서버에서 읽는 곳을 짝지어 설명해 줘. 기존 처리 3개는 유지하고 결과 화면의 안내 문구를 내 주제로 바꾸자."
+  - "빈 입력·모델 없음·서버 종료 때 화면에 어떻게 안내하는지도 확인해 줘."
+- 직접 수정한 부분: (작성 — 예: 장소 안내 문장, Render 설정값 수정)
+- 실행하여 확인한 내용:
+  - Render 배포 오류 3번 해결: 언어가 Node로 잡힘 → Python 3, Root Directory 비어 있음 → `week6`, Start Command 기본값 → `gunicorn app:app ...`
+  - (작성 — 로컬에서 세 처리 확인, 휴대폰 확인, TTS 파형 확인 등)
