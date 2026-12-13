@@ -157,3 +157,57 @@ html
 - 직접 확인한 동작: 조작 / 점수 / 종료 / 재시작: 코드에서 키보드 조작과 발사 입력, 적을 맞혔을 때 100점 증가, 목숨이 0이 되면 종료 화면 표시, 재시작 초기화를 확인했습니다. 실제 플레이 확인 결과는 직접 실행한 뒤 기록해야 합니다.
 - 휴대전화에서 확인한 결과: 미확인 — 휴대전화에서는 직접 화면에서 조작하는 경우, 하단의 방향키로 이용하는 경우가 다릅니다. 화면을 조작해 바로 자신의 우주선을 움직일 경우, 탄환이 같이 나갑니다. 하단의 방향키를 이용해 이동하는 경우 탄환키를 따로 터치해야 탄환이 나갑니다. 
 - 이미지·소리 출처와 이용 조건(사용한 경우): 별도 이미지·음원 파일은 사용하지 않았습니다. 화면과 적 우주선은 Canvas 도형으로 그렸습니다. 게임 아이디어 참고: [제비우스](https://namu.wiki/w/%EC%A0%9C%EB%B9%84%EC%9A%B0%EC%8A%A4).
+
+## 6주차 · Flask 서버 계산 실습
+
+코드는 `week6/` 폴더에 있습니다. (Python 3.12, conda 환경 `wp6`)
+
+### 실습 1 · 이미지 처리
+
+- Render 주소: (배포 후 입력 — `https://자신의서비스.onrender.com`)
+  - Render 설정: Root Directory `week6` / Build `pip install -r requirements.txt` / Start `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120` / `PYTHON_VERSION=3.12.12` / Health Check `/health`
+- 로컬 실행:
+  ```
+  cd week6
+  python -m pip install -r requirements.txt
+  python -m flask --app app run --debug --port 5000
+  ```
+- 휴대폰 확인 화면: (스크린샷 추가)
+- 내가 수정한 내용:
+  - 주제를 '캠퍼스 사진 실험실'로 바꾸고 성심교정 핫스팟(콘서트홀·김수환관·스머프 동산) 사진을 보내도록 안내 문구 수정
+  - `/hello`의 기본 이름을 '새 친구'로 바꾸고 인사 아래에 캠퍼스 탐험 환영 문구 추가
+  - 이미지 화면에서 TTS 페이지(`/tts`)로 가는 링크 추가
+- 브라우저가 보내는 값 / 서버가 돌려주는 값:
+  - 보내는 값: `POST /api/process`, `multipart/form-data` — `image`(사진 파일), `operation`(grayscale/blur/edge), `kernel`(3~51 홀수)
+  - 돌려주는 값: `200 image/png` 결과 이미지 + header `X-Compute-Ms`(알고리즘 시간), `X-Processing-Ms`(서버 처리 시간), `X-Image-Size`
+  - 잘못된 옵션·홀수가 아닌 커널은 `400`, 5 MiB 초과는 `413` JSON 오류
+- 세 처리 방법의 결과: Grayscale은 명암만 남고, Gaussian Blur는 경계가 부드러워지고, Edge Detection은 검은 배경에 건물 윤곽선이 나타남 (스크린샷 추가)
+- 크기·커널을 바꿔 측정한 시간 표:
+
+| 사진 크기 | 처리 방법 | 커널 | 결과 크기 | 알고리즘 ms | 서버 ms | 왕복 ms |
+|---|---|---|---|---|---|---|
+| 작은 사진 | Blur | 3 | | | | |
+| 같은 사진 | Blur | 31 | | | | |
+| 더 큰 사진 | Blur | 31 | | | | |
+
+### 실습 2 · 서버 TTS
+
+- 실행 명령과 로컬 주소:
+  ```
+  cd week6
+  python -m pip install -r requirements-tts.txt
+  python -m piper.download_voices en_US-lessac-low --download-dir models
+  python -m flask --app tts_app run --debug --port 5000
+  ```
+  → http://127.0.0.1:5000/tts
+- 사용한 모델 이름·언어·출처: Piper `en_US-lessac-low` (영어) — [Piper](https://github.com/OHF-Voice/piper1-gpl), [모델 카드](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/lessac/low/MODEL_CARD)
+- 내가 정한 사용 상황과 추가한 요소: 외국인 친구에게 성심교정 핫스팟을 소개하는 **영어 음성 안내**. '콘서트홀 / 김수환관 / 스머프 동산' 장소 버튼 3개를 누르면 그 장소의 영어 안내 문장이 입력칸에 들어감 (`templates/tts.html`, `static/tts.js`)
+- 서로 다른 문장 두 개의 파형·길이 확인: (기록 추가)
+- 생성 시간·음성 길이·WAV 크기가 보이는 결과 화면 스크린샷: (추가)
+- 요청·응답 확인 기록: `POST /api/tts`, `Content-Type: application/json` — `{"text": "...", "length_scale": 1.0}` → `200 audio/wav` + `X-Processing-Ms`. 빈 문장은 400, 모델이 없으면 503 안내 확인
+
+### AI 활용
+
+- 도움받은 작업과 대표 질문: 6주차 예제를 캠퍼스 핫스팟 주제로 바꾸고 TTS 장소 버튼 추가
+- 직접 수정한 부분: (작성)
+- 실행하여 확인한 내용: (작성)
